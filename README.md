@@ -1,246 +1,291 @@
-# Ansar AI
-
 <div align="center">
 
-### Turn an idea into a deployable website—with AI.
+# ANSAR AI
 
-Ansar AI is an AI-powered website workspace for generating responsive static websites, previewing them live, reviewing version history, and publishing them to Cloudflare Pages.
+### AI-Assisted Website Hosting Management Platform
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs&logoColor=white)](https://nextjs.org)
-[![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Supabase](https://img.shields.io/badge/Supabase-Postgres-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com)
-[![Gemini](https://img.shields.io/badge/Google_Gemini-AI-4285F4?logo=google&logoColor=white)](https://ai.google.dev)
-[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-F38020?logo=cloudflare&logoColor=white)](https://pages.cloudflare.com)
+Turn natural-language ideas into responsive static websites—preview live, iterate conversationally, manage versions, and deploy to Cloudflare Pages from a single workspace.
+
+[![Next.js](https://img.shields.io/badge/Next.js-16.3.8-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19.2.8-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%26%20Auth-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
+[![Google Gemini](https://img.shields.io/badge/Google_Gemini-AI-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev)
+[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com)
+
+[Repository](https://github.com/Abashansari/Chat2Deploy) · [Report Issue](https://github.com/Abashansari/Chat2Deploy/issues)
 
 </div>
+
+---
 
 ## Table of Contents
 
 - [Overview](#overview)
 - [Key Features](#key-features)
-- [Screenshots](#screenshots)
 - [Technology Stack](#technology-stack)
 - [System Architecture](#system-architecture)
-- [How It Works](#how-it-works)
+- [System Workflow](#system-workflow)
 - [Project Structure](#project-structure)
 - [Installation and Setup](#installation-and-setup)
-- [Environment Variables](#environment-variables)
-- [Usage Guide](#usage-guide)
-- [API Documentation](#api-documentation)
-- [Deployment Guide](#deployment-guide)
-- [Security Considerations](#security-considerations)
-- [Troubleshooting](#troubleshooting)
-- [Testing](#testing)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
+- [API Overview](#api-overview)
+- [Testing and Scripts](#testing-and-scripts)
+- [Future Enhancements](#future-enhancements)
 - [License](#license)
-- [Contact and Support](#contact-and-support)
+- [Author](#author)
+
+---
 
 ## Overview
 
-**Ansar AI** is a full-stack website generation platform built for individuals and teams that want to go from natural-language instructions to a responsive static website quickly.
+**Ansar AI** is a full-stack, AI-assisted website generation and hosting management platform built with Next.js, Supabase, Google Gemini, and Cloudflare Pages.
 
-The application combines authenticated project management, Google Gemini generation, Supabase persistence, live in-app previews, version snapshots and rollback, and Cloudflare Pages deployment. It is designed for creators who want an end-to-end workflow without leaving a single workspace.
+### The Problem It Addresses
 
-> Generated sites are standard multi-file HTML, CSS, and JavaScript projects. Ansar AI does not generate React or JSX source for the deployed site.
+Building and maintaining a website traditionally requires juggling disconnected tools and skills—writing HTML, CSS, and JavaScript, setting up hosting and deployment pipelines, tracking versions, and manually applying updates. Even when existing AI tools generate initial code from a prompt, deployment, iterative editing, and ongoing website management still fall back on separate manual workflows.
+
+### How Ansar AI Solves It
+
+Ansar AI unifies the entire static website lifecycle inside one authenticated workspace:
+
+- **Create** responsive multi-file static websites (`HTML`, `CSS`, `JavaScript`) from natural-language prompts.
+- **Preview** the generated output immediately across desktop, tablet, and mobile viewports.
+- **Edit** conversationally with targeted AI file operations (`create`, `update`, `delete`, `rename`) rather than blind full-file rewrites.
+- **Manage** automatic version snapshots, rollbacks, deployment records, and downloadable PDF analytics reports.
+- **Deploy** directly to Cloudflare Pages and receive a live `.pages.dev` URL without exposing hosting credentials to the browser.
+
+> **Note:** Generated websites are standard static `HTML`, `CSS`, and vanilla `JavaScript` projects. Ansar AI does not generate React or JSX source for deployed user sites.
+
+---
 
 ## Key Features
 
-- **Prompt-based website generation** — Generate complete HTML, CSS, and vanilla JavaScript websites from natural-language prompts.
-- **Targeted AI modifications** — Re-submit prompts after generation to update the existing project instead of replacing every file blindly.
-- **Live responsive preview** — Preview the latest output in desktop, tablet, and mobile viewports through a sandboxed iframe.
-- **Cloudflare Pages deployment** — Publish generated static files and receive a deployed `.pages.dev` URL.
-- **Automatic version snapshots** — Successful generations create versioned project snapshots; previous versions can be restored.
-- **Project dashboard** — Create, rename, search, filter, delete, and monitor projects and deployment history.
-- **Deployment management** — Track deployment status, source version, duration, URL, and remove deployments to return projects to draft state.
-- **Supabase authentication** — Registration, password login, password reset, OAuth callback support, and protected routes.
-- **User profiles and RLS** — Projects and generated files are associated with Supabase users and protected by database policies.
-- **Analytics and reports** — Dashboard charts and downloadable PDF analytics reports.
-- **Upstash Redis caching** — Cached project, version, dashboard, and deployment reads with fail-open behavior and cache invalidation.
-- **Career and contact workflows** — Career applications, application status notifications, and validated contact-form email delivery.
-- **Dark and light themes** — Theme switching across the public and authenticated interface.
+- **Natural-Language Website Generation** — Converts user prompts into complete, responsive multi-file static websites using Google Gemini (`@google/genai`) with structured JSON schemas, multi-key failover, and model fallback (`gemini-3.5-flash` → `gemini-3.8-flash`).
+- **Conversational Targeted Modifications** — Follow-up prompts read current project files and recent chat history to apply surgical `create`, `update`, `delete`, and `rename` operations while preserving existing layout and navigation.
+- **Live Responsive Preview** — Serves stored project files via `/api/preview/[projectId]/[...path]` and renders them in an interactive preview panel with desktop, tablet, and mobile viewport toggles.
+- **Automated Cloudflare Pages Deployment** — Validates `index.html` and blocks path traversal, then deploys static assets to Cloudflare Pages via Wrangler CLI and Cloudflare REST APIs, returning a live `.pages.dev` URL.
+- **Website Hosting & Deployment Management** — Tracks deployment status, source version, timestamps, and public URLs in Supabase, with support for unpublishing/removing deployments back to draft state.
+- **Version Management & Rollback** — Automatically creates versioned snapshots on every successful generation and lets users inspect or restore any prior version.
+- **Authenticated User Dashboard & Analytics** — Provides project CRUD (create, rename, search, filter, delete), Recharts status visualizations, Redis cache purge controls, and downloadable PDF analytics reports via `PDFKit`.
+- **Security & Performance** — Enforces Supabase Auth (`register`, `login`, password reset, `/auth/callback`) with Row Level Security (RLS), server-side ownership checks, and fail-open Upstash Redis caching with a built-in circuit breaker.
+- **Additional Platform Modules** — Includes dark/light theme support (`next-themes`), validated contact form delivery (`Resend`), and a full careers application & admin notification workflow.
 
-## Screenshots
-
-<details open>
-<summary><strong>Application preview</strong></summary>
-
-> Screenshots are not currently stored in the repository. Add captured images from the running application here when they are available.
-
-```text
-[ Landing Page Screenshot ]
-[ Dashboard Screenshot ]
-[ AI Workspace Screenshot ]
-[ Version History Screenshot ]
-```
-
-</details>
+---
 
 ## Technology Stack
 
-| Category | Technology | Purpose |
+### Frontend
+
+| Technology | Version / Package | Role |
 |---|---|---|
-| Frontend | Next.js 16, React 19 | App Router UI, server and client components |
-| Language | TypeScript 5 | Typed application and API implementation |
-| Styling | Tailwind CSS 4 | Responsive visual system and theme styles |
-| UI | Lucide React | Icon library |
-| Charts | Recharts | Dashboard analytics and charts |
-| Authentication | Supabase Auth | Login, registration, password reset, sessions |
-| Database | Supabase Postgres | Projects, files, chat history, versions, deployments, careers |
-| Data security | Supabase Row Level Security | Ownership- and user-scoped database access |
-| AI | Google Gemini via `@google/genai` | Generate and modify static website files |
-| Hosting | Cloudflare Pages, Wrangler | Static-site project creation and deployment |
-| Cache | Upstash Redis | Dashboard, project, deployment, and version caching |
-| Email | Resend | Contact and career application notifications |
-| PDF | PDFKit | Downloadable analytics reports |
-| Testing | Playwright | Browser and end-to-end test configuration |
-| Package management | npm, `package-lock.json` | Dependency installation and reproducible builds |
+| **Next.js** | `16.3.8` (`next`) | App Router UI, Server/Client Components |
+| **React** | `19.2.8` (`react`, `react-dom`) | Interactive user interface |
+| **Tailwind CSS** | `^4` (`tailwindcss`, `@tailwindcss/postcss`) | Utility-first styling and theming |
+| **Lucide React** | `^1.52.0` (`lucide-react`) | UI icon system |
+| **Recharts** | `^3.10.1` (`recharts`) | Dashboard project and deployment charts |
+| **next-themes** | `^0.4.6` (`next-themes`) | Dark and light theme switching |
+
+### Backend
+
+| Technology | Version / Package | Role |
+|---|---|---|
+| **Next.js Route Handlers** | `16.3.8` | Server-side REST API endpoints (`app/api/**`) |
+| **TypeScript** | `^5` (`typescript`) | End-to-end static type safety |
+| **PDFKit** | `^0.20.2` (`pdfkit`) | Server-side PDF analytics report generation |
+| **Resend** | `^6.32.1` (`resend`) | Contact and career notification emails |
+| **mime** | `^4.1.0` (`mime`) | MIME type resolution for preview file serving |
+
+### Database and Authentication
+
+| Technology | Version / Package | Role |
+|---|---|---|
+| **Supabase PostgreSQL** | `@supabase/supabase-js` (`^2.117.3`) | Primary relational database for projects, files, versions, deployments, chats, and careers |
+| **Supabase SSR & Auth** | `@supabase/ssr` (`^0.12.7`) | Cookie-based SSR sessions, login, registration, password reset, and route protection |
+| **Row Level Security (RLS)** | PostgreSQL Policies | User-scoped data isolation across tables |
+| **Upstash Redis** | `@upstash/redis` (`^1.39.0`) | Fail-open cache-aside layer with circuit breaker (`lib/redis.ts`) |
+
+### AI Integration
+
+| Technology | Version / Package | Role |
+|---|---|---|
+| **Google Gemini** | `@google/genai` (`^2.28.0`) | Natural-language website generation, targeted code modification, retry/failover pool (`lib/ai/gemini.ts`) |
+
+### Hosting and Deployment
+
+| Technology | Version / Package | Role |
+|---|---|---|
+| **Cloudflare Pages** | Cloudflare REST API | Global static-site hosting (`.pages.dev` URLs) and project cleanup |
+| **Wrangler CLI** | `^4.149.0` (`wrangler`) | Automated static asset project creation and deployment (`lib/cloudflare.ts`) |
+
+### Development Tools
+
+| Technology | Version / Package | Role |
+|---|---|---|
+| **Playwright** | `^1.64.0` (`@playwright/test`) | End-to-end and integration testing |
+| **ESLint** | `^9` (`eslint`, `eslint-config-next`) | Linting and code quality checks |
+| **dotenv** | `^18.0.7` (`dotenv`) | Environment variable loading for scripts/tests |
+
+---
 
 ## System Architecture
 
+Ansar AI follows a full-stack client-server architecture centered on Next.js App Router and Route Handlers:
+
 ```mermaid
 flowchart LR
-    U[User] --> UI[Next.js 16 Frontend]
+    U[User / Browser] --> UI[Next.js 16 Frontend]
     UI --> AUTH[Supabase Auth]
     UI --> API[Next.js API Routes]
 
-    API --> AI[Google Gemini]
-    AI --> FILES[Generated HTML, CSS, JS]
-    FILES --> DB[(Supabase Postgres)]
-
-    DB --> PREVIEW[/Preview API /api/preview/:projectId/*]
-    PREVIEW --> IFRAME[Live iframe preview]
+    API --> AI[Google Gemini API]
+    AI --> GEN[Static HTML, CSS & JS]
+    GEN --> DB[(Supabase PostgreSQL)]
 
     API --> CACHE[(Upstash Redis)]
-    CACHE -. cache fallback .- DB
+    CACHE -. fail-open fallback .-> DB
 
-    API --> CF[Cloudflare Pages API and Wrangler]
-    CF --> HOST[Public .pages.dev website]
+    DB --> PREV["/api/preview/:projectId/*"]
+    PREV --> IFRAME[Live Responsive Preview]
 
-    API --> EMAIL[Resend]
+    API --> CF[Wrangler & Cloudflare Pages API]
+    CF --> LIVE[Public .pages.dev Website]
+
+    API --> EMAIL[Resend Email]
 ```
 
-### Data flow
+---
 
-1. Supabase authenticates the user and provides a server-side session.
-2. The workspace requests project files, chat history, versions, and deployment records.
-3. `/api/generate` verifies project ownership and asks Gemini to create or modify files.
-4. Generated files are stored in `project_files`; chat and generation history are recorded.
-5. Every successful generation creates a version snapshot.
-6. The preview route reads the stored `index.html` and serves project files with appropriate MIME types.
-7. Deployment sends the stored static files to Cloudflare Pages through Wrangler and Cloudflare APIs.
-8. Supabase stores deployment metadata; Redis caches reads and is invalidated after mutations.
+## System Workflow
 
-## How It Works
+The implemented end-to-end user and system lifecycle:
 
-1. **Sign in** using an existing account or create a new account.
-2. **Create or open a project** from the user dashboard.
-3. **Describe the website** in the workspace chat prompt.
-4. **Generate the site**—Gemini returns a title, description, and standard static files.
-5. **Preview the result** in desktop, tablet, or mobile mode.
-6. **Iterate with follow-up prompts** to modify the existing generated files.
-7. **Review versions** and restore an earlier snapshot when needed.
-8. **Deploy** the project to Cloudflare Pages and open the returned public URL.
+```mermaid
+flowchart LR
+    A[User Input] --> B[AI Website Generation]
+    B --> C[Website Preview]
+    C --> D[Conversational Editing]
+    D --> C
+    C --> E[Cloudflare Deployment]
+    E --> F[Live Website]
+    F --> G[Ongoing Management]
+    G --> D
+```
 
-For subsequent prompts, Ansar AI reads the current files and recent chat history and sends them as modification context to Gemini.
+1. **User Input** — An authenticated user creates a project in `/dashboard` and enters a natural-language prompt in `/workspace/[projectId]`.
+2. **AI Website Generation** — `/api/generate` validates ownership, invokes Google Gemini (`generateWebsite`), repairs navigation links if needed, persists files in `project_files`, and saves a version snapshot.
+3. **Website Preview** — `PreviewPanel` renders the generated site inside an iframe served by `/api/preview/[projectId]/[...path]` with desktop, tablet, and mobile viewports.
+4. **Conversational Editing** — Follow-up prompts invoke `modifyWebsite` with current project files and recent chat history, applying targeted file operations and creating a new version snapshot.
+5. **Deployment** — Clicking **Deploy** calls `/api/deploy`, validates `index.html` and file paths, and publishes static files to Cloudflare Pages via `deployToCloudflarePages`.
+6. **Live Website** — Cloudflare Pages returns the live `.pages.dev` URL, which is recorded in Supabase (`projects` and `deployments`).
+7. **Ongoing Management** — Users monitor project status, restore earlier snapshots (`/api/versions/restore`), unpublish deployments (`/api/deployments/remove`), purge cache (`/api/dashboard/purge`), and export PDF analytics reports (`/api/dashboard/report`).
+
+---
 
 ## Project Structure
 
 ```text
-app/
-├── api/                         # Server-side Next.js route handlers
-│   ├── generate/                # Gemini generation and modification
-│   ├── preview/[projectId]/     # Generated-file preview delivery
-│   ├── deploy/                  # Cloudflare Pages deployment
-│   ├── projects/                # Project CRUD
-│   ├── deployments/             # Deployment history and removal
-│   ├── versions/                # Snapshots and rollback
-│   ├── dashboard/               # Stats, reports, cache purge
-│   ├── notifications/           # In-app career notifications
-│   ├── careers/                 # Career application submission
-│   ├── contact/                 # Contact form delivery
-│   └── admin/careers/           # Career application administration
-├── components/                  # Shared UI and workspace components
-├── dashboard/                   # Authenticated analytics and project dashboard
-├── workspace/[projectId]/       # AI chat, preview, deploy, and version workspace
-├── login/ register/             # Account authentication pages
-├── forgot-password/ reset-password/
-├── careers/ my-applications/    # Career application user flows
-└── contact/ about/ docs/        # Public information pages
-
-lib/
-├── ai/gemini.ts                 # Gemini key pool, retry, fallback, generation
-├── cloudflare.ts                # Cloudflare Pages and Wrangler deployment
-├── supabase/                    # Browser, server, and middleware clients
-├── redis.ts                     # Upstash cache and circuit breaker
-├── versions.ts                  # Snapshot and restore implementation
-├── dashboard.ts                 # Dashboard queries and reports data
-├── career-email.ts              # Career email and notification delivery
-├── contact-email.ts             # Contact email delivery
-├── report-pdf.ts                # PDF report generation
-└── notifications.ts             # Notification storage and read state
-
-supabase/migrations/              # Database schema and RLS migrations
-public/                          # Static public assets
-scripts/                         # Repository utility scripts
-tests/                           # Playwright and integration test suites
+chat2deploy/
+├── app/
+│   ├── api/                         # Next.js Route Handlers
+│   │   ├── admin/careers/           # Career admin review, selection & notifications
+│   │   ├── careers/apply/           # Public career application submission
+│   │   ├── contact/                 # Contact form submission handler
+│   │   ├── dashboard/               # Stats, PDF report & Redis cache purge
+│   │   ├── deploy/                  # Cloudflare Pages deployment endpoint
+│   │   ├── deployments/             # Deployment listing & removal
+│   │   ├── generate/                # Gemini generation & modification endpoint
+│   │   ├── my-applications/         # Authenticated applicant status & notifications
+│   │   ├── notifications/           # In-app notification read endpoints
+│   │   ├── preview/[projectId]/     # Stored static-file preview server
+│   │   ├── projects/                # Project CRUD endpoints
+│   │   └── versions/                # Version history & rollback endpoints
+│   ├── auth/callback/               # Supabase auth callback handler
+│   ├── components/                  # Shared UI, auth, dashboard & workspace components
+│   ├── dashboard/                   # Authenticated project & analytics dashboard
+│   ├── workspace/[projectId]/       # AI chat, live preview, deploy & version workspace
+│   ├── login/ register/             # Authentication pages
+│   ├── forgot-password/ reset-password/
+│   ├── careers/ my-applications/ admin/
+│   └── about/ contact/ docs/ faq/ features/ guides/ pricing/ resources/ support/
+├── lib/
+│   ├── ai/gemini.ts                 # Gemini key pool, retry, model fallback & file ops
+│   ├── cloudflare.ts                # Path validation, Wrangler deploy & Pages cleanup
+│   ├── supabase/                    # Browser, server & middleware Supabase clients
+│   ├── redis.ts                     # Upstash Redis cache-aside & circuit breaker
+│   ├── versions.ts                  # Version snapshot creation & restoration
+│   ├── dashboard.ts                 # Dashboard stats & deployment aggregation
+│   ├── report-pdf.ts                # PDFKit analytics report builder
+│   ├── career-email.ts              # Career application emails & notifications
+│   ├── contact-email.ts             # Contact form email delivery
+│   ├── notifications.ts             # In-app notification persistence
+│   ├── admin-auth.ts                # Server-side careers admin verification
+│   └── careers.ts                   # Career validation & domain helpers
+├── supabase/
+│   └── migrations/                  # Ordered SQL migrations (001 through 009)
+├── docs/
+│   └── REDIS_IMPLEMENTATION.md      # Redis caching & circuit-breaker documentation
+├── public/                          # Static assets (logo, icons, demo video)
+├── tests/                           # Playwright & TypeScript integration tests
+├── next.config.ts                   # Next.js configuration
+├── playwright.config.ts             # Playwright test configuration
+├── proxy.ts                         # Route protection middleware helper
+├── tsconfig.json                    # TypeScript configuration
+└── package.json                     # Dependencies and npm scripts
 ```
+
+---
 
 ## Installation and Setup
 
 ### Prerequisites
 
-- Node.js 20 or later
-- npm
-- A Supabase project
-- A Google Gemini API key
-- A Cloudflare account and API token for deployments
-- Optional: an Upstash Redis database and a Resend account
+- **Node.js** `20+` and **npm**
+- A **Supabase** project (URL + anon key)
+- A **Google Gemini** API key
+- A **Cloudflare** Account ID and API token with Pages permissions (for deployment)
+- *Optional:* **Upstash Redis** REST credentials (for caching) and a **Resend** API key (for emails)
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
-cd chat2deploy
+git clone https://github.com/Abashansari/Chat2Deploy.git
+cd Chat2Deploy
 ```
 
-### 2. Install dependencies
+### 2. Install Dependencies
 
 ```bash
 npm ci
 ```
 
-### 3. Configure Supabase
+### 3. Apply Database Migrations
 
-1. Create a Supabase project.
-2. Open the Supabase SQL editor.
-3. Apply `supabase/migrations/001_initial_schema.sql` first.
-4. Apply migrations `002` through `009` in numerical order.
+In your Supabase project's **SQL Editor**, run the migration files in `supabase/migrations/` in numerical order from `001_initial_schema.sql` through `009_in_app_notifications_and_careers.sql`.
 
-For an existing database, migrations add deployment, version, career, notification, and analytics fields without replacing earlier schema.
+### 4. Configure Environment Variables
 
-### 4. Configure environment variables
-
-Create `.env.local` in the project root:
+Create a `.env.local` file in the project root (never commit real secrets):
 
 ```env
+# Supabase (Required)
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 
+# Google Gemini AI (Required for website generation)
 GOOGLE_GENERATIVE_AI_API_KEY=your_primary_gemini_key
 GOOGLE_GENERATIVE_AI_BACKUP1_API_KEY=
-GOOGLE_GENERATIVE_AI_BACKUP2_API_KEY=
-
 GEMINI_MODEL=gemini-3.5-flash
 GEMINI_FALLBACK_MODEL=gemini-3.8-flash
 
+# Cloudflare Pages (Required for deployment)
 CLOUDFLARE_API_TOKEN=your_cloudflare_api_token
 CLOUDFLARE_ACCOUNT_ID=your_cloudflare_account_id
 
+# Upstash Redis (Optional — fails open to Supabase if omitted)
 UPSTASH_REDIS_REST_URL=
 UPSTASH_REDIS_REST_TOKEN=
 
+# Resend Email & App URLs (Optional — for contact & career notifications)
 RESEND_API_KEY=
 APP_URL=http://localhost:3000
 NEXT_PUBLIC_APP_URL=http://localhost:3000
@@ -250,206 +295,72 @@ CONTACT_ADMIN_EMAIL=
 CONTACT_FROM_EMAIL=
 ```
 
-Use placeholders only. Do not commit `.env.local` or real secrets.
+In Supabase Auth settings, add `http://localhost:3000/**` and `/auth/callback` to your allowed redirect URLs.
 
-### 5. Start development
+### 5. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open **`http://localhost:3000`** in your browser.
 
-### 6. Configure Supabase authentication
+---
 
-In the Supabase Auth settings:
+## API Overview
 
-- Enable email/password authentication.
-- Allow `http://localhost:3000/**` during local development.
-- Configure the production site URL and `/auth/callback` redirect URL before deploying.
+Private endpoints require an authenticated Supabase session and verify resource ownership server-side.
 
-## Environment Variables
-
-| Variable | Description | Required |
+| Area | Endpoints | Purpose |
 |---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL used by browser and server clients | Yes |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase publishable/anonymous key | Yes |
-| `GOOGLE_GENERATIVE_AI_API_KEY` | Primary Gemini API key | Yes for generation |
-| `GOOGLE_GENERATIVE_AI_BACKUP1_API_KEY` through `BACKUP5` | Optional Gemini key pool entries for failover | No |
-| `GEMINI_MODEL` | Primary Gemini model; defaults to `gemini-3.5-flash` | No |
-| `GEMINI_FALLBACK_MODEL` | Fallback Gemini model; defaults to `gemini-3.8-flash` | No |
-| `CLOUDFLARE_API_TOKEN` | Server-side Cloudflare API token with Pages permissions | Yes for deployment |
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account identifier | Yes for deployment |
-| `UPSTASH_REDIS_REST_URL` | Upstash REST endpoint | No |
-| `UPSTASH_REDIS_REST_TOKEN` | Upstash REST token | No |
-| `RESEND_API_KEY` | Resend API key for contact/career email | For email features |
-| `APP_URL` | Application origin used in career email links | No |
-| `NEXT_PUBLIC_APP_URL` | Public application origin fallback | No |
-| `CAREERS_ADMIN_EMAIL` | Career admin recipient and admin authorization email | Career admin features |
-| `CAREERS_FROM_EMAIL` | Verified sender address for career email | Career admin features |
-| `CONTACT_ADMIN_EMAIL` | Contact-form recipient | Contact feature |
-| `CONTACT_FROM_EMAIL` | Verified sender address for contact email | Contact feature |
+| **Projects** | `GET/POST /api/projects`, `PATCH/DELETE /api/projects/[projectId]` | Create, list, rename, and delete projects |
+| **AI Generation** | `POST /api/generate` | Generate new static sites or apply targeted modifications |
+| **Preview** | `GET /api/preview/[projectId]/[...path]` | Serve stored static files with MIME type headers |
+| **Deployments** | `POST /api/deploy`, `GET /api/deployments`, `POST /api/deployments/remove` | Deploy to Cloudflare Pages, list history, and unpublish |
+| **Versions** | `GET /api/versions`, `GET /api/versions/[versionNumber]`, `POST /api/versions/restore` | List snapshots, inspect details, and restore versions |
+| **Dashboard** | `GET /api/dashboard/stats`, `GET /api/dashboard/report`, `POST /api/dashboard/purge` | Retrieve stats, download PDF report, and purge Redis cache |
+| **Notifications & Careers** | `/api/notifications/**`, `/api/careers/apply`, `/api/my-applications`, `/api/admin/careers/**` | Manage career applications and in-app notifications |
+| **Contact** | `POST /api/contact` | Rate-limited contact form submission and email delivery |
 
-Cloudflare credentials are server-side secrets. `NEXT_PUBLIC_CLOUDFLARE_*` fallbacks exist in the codebase, but prefer the non-public `CLOUDFLARE_*` variables.
+---
 
-## Usage Guide
-
-### Register or log in
-
-Create an account from `/register` or sign in from `/login`. The application also provides `/forgot-password` and `/reset-password` flows.
-
-### Create a project
-
-Open `/dashboard`, create a project, and enter a project name. The project opens in `/workspace/[projectId]`.
-
-### Generate and preview
-
-Enter a descriptive prompt in the chat panel. Include the site purpose, sections, brand style, colors, audience, and required interactions. The preview updates automatically after a successful generation.
-
-### Modify and restore
-
-Use a follow-up prompt to target existing content or behavior—for example, “Make the navigation sticky and add a pricing section.” Open Version History to view snapshots or restore an earlier version.
-
-### Deploy
-
-Choose **Deploy** in the workspace when generated files are present. Successful deployments display the live URL and deployment metadata.
-
-## API Documentation
-
-All API routes run through Next.js Route Handlers. Mutation and private read endpoints require an authenticated Supabase session unless otherwise stated.
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/projects` | Create a project |
-| `GET` | `/api/projects` | List the authenticated user's projects |
-| `PATCH` | `/api/projects/[projectId]` | Rename or update a project |
-| `DELETE` | `/api/projects/[projectId]` | Delete a project |
-| `POST` | `/api/generate` | Generate or modify a project's static files |
-| `GET` | `/api/preview/[projectId]/[...path]` | Serve a stored project file for preview |
-| `POST` | `/api/deploy` | Deploy project files to Cloudflare Pages |
-| `GET` | `/api/deployments` | List deployment records |
-| `POST` | `/api/deployments/remove` | Remove/unpublish a deployment |
-| `GET` | `/api/versions?projectId=<id>` | List project version snapshots |
-| `GET` | `/api/versions/[versionNumber]?projectId=<id>` | Retrieve a specific version |
-| `POST` | `/api/versions/restore` | Restore a snapshot and create a rollback version |
-| `GET` | `/api/dashboard/stats` | Get dashboard metrics |
-| `GET` | `/api/dashboard/report` | Download a PDF analytics report |
-| `POST` | `/api/dashboard/purge` | Purge Redis cache entries for the user |
-| `GET` | `/api/notifications` | Retrieve in-app notifications |
-| `POST` | `/api/notifications/mark-all-read` | Mark notifications as read |
-| `PATCH` | `/api/notifications/[id]/read` | Mark one notification as read |
-| `POST` | `/api/contact` | Submit a contact form |
-| `POST` | `/api/careers/apply` | Submit a career application |
-| `GET` | `/api/my-applications` | Retrieve the user's career applications |
-
-## Deployment Guide
-
-### Deploy Ansar AI itself
-
-Ansar AI is a standard Next.js application and can be deployed to a platform that supports the Next.js runtime.
-
-1. Import the repository into the hosting platform.
-2. Set the environment variables listed above.
-3. Use `npm ci` for dependency installation.
-4. Use `npm run build` for the production build.
-5. Set the public Supabase URL and authentication redirects for the production domain.
-6. Configure Cloudflare and Resend values on the server, not in client-exposed variables.
-
-### Deploy a generated website
-
-The generated-site deployment flow is separate from deploying the Ansar AI application:
-
-1. The deploy API validates the user and project ownership.
-2. Stored files are checked for an `index.html` entry point.
-3. File paths are checked to prevent absolute paths and traversal.
-4. Wrangler creates or updates the Cloudflare Pages project.
-5. The static files are uploaded directly to Pages.
-6. The resulting URL and source version are saved in Supabase.
-
-## Security Considerations
-
-- Keep Gemini, Cloudflare, Resend, Supabase service credentials, and Upstash tokens in server-side environment variables.
-- Supabase RLS protects projects, files, chats, versions, deployments, and profiles for each authenticated user.
-- API routes verify authentication and project ownership for generation, deployment, versions, and project mutations.
-- Career application RLS prevents public direct reads of applicant PII.
-- The AI API returns sanitized Gemini error messages rather than exposing provider keys or stack traces.
-- Static deployment validates `index.html`, rejects absolute paths, and blocks normalized traversal paths.
-- Cache keys are scoped by user or project identifiers.
-- Redis is optional in the current implementation and fails open to Supabase if unavailable.
-
-## Troubleshooting
-
-| Symptom | Likely cause | Action |
-|---|---|---|
-| Missing Supabase environment error | Required URL or anon key is absent | Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` |
-| Login or redirect loops | Invalid Auth URL configuration | Add correct local/production URLs and `/auth/callback` redirects in Supabase |
-| No AI response | Gemini key missing or quota/rate limit reached | Configure `GOOGLE_GENERATIVE_AI_API_KEY`; add backup keys if needed |
-| Generation timeout or fallback | Model unavailable or request exceeded retry budget | Verify model names and try again; inspect server logs |
-| Deployment says no files | Project has not generated successfully | Generate a site before deploying |
-| Missing `index.html` | AI output did not provide an entry file | Retry generation or restore a valid version |
-| Cloudflare credential error | Token or account ID missing/invalid | Configure server-side Cloudflare variables with Pages permissions |
-| Cloudflare project collision | Project name is already used or invalid | Ansar AI sanitizes names and can add a fallback suffix |
-| Redis cache warning | Redis credentials missing or provider unavailable | This is non-fatal; the app falls back to Supabase |
-| Missing database tables | Supabase migrations were not applied | Apply migrations `001` through `009` in order |
-| Build or dependency failure | npm state or Node version mismatch | Use Node 20+, remove stale installs, and run `npm ci` |
-
-## Testing
-
-The repository includes Playwright configuration and test suites for deployment, versions, resilience, integration, and website behavior.
+## Testing and Scripts
 
 ```bash
+# Run ESLint
+npm run lint
+
+# Create production build
+npm run build
+
+# Start production server
+npm run start
+
+# Run Playwright end-to-end tests
 npx playwright test
 ```
 
-Useful targeted commands:
+---
 
-```bash
-npm run lint
-npm run build
-npm run start
-```
+## Future Enhancements
 
-The Playwright configuration starts `npm run dev` on `http://localhost:3000` unless a server is already running outside CI.
+> The following improvements are **planned/proposed** and are **not yet implemented** in the current version:
 
-## Roadmap
+- **Framework Support** — Extend website generation capabilities to support React, Next.js, and other modern web development frameworks.
+- **Own AI Model** — Explore developing or integrating a dedicated AI model to reduce dependency on third-party APIs and provide greater control over generation.
+- **Real-Time Collaboration** — Allow multiple users to work on the same project simultaneously.
+- **Template Library** — Provide ready-made website templates for categories such as portfolios, business websites, blogs, and e-commerce platforms.
+- **Enhanced Deployment Options** — Support additional hosting providers alongside Cloudflare Pages.
 
-### Completed
-
-- [x] Supabase authentication and protected routes
-- [x] Prompt-based Gemini website generation
-- [x] Existing-project modification prompts
-- [x] Live desktop, tablet, and mobile previews
-- [x] Cloudflare Pages deployment
-- [x] Project, chat, file, and deployment persistence
-- [x] Automatic version snapshots and rollback
-- [x] Dashboard metrics and PDF reports
-- [x] Upstash Redis caching with fail-open resilience
-- [x] Contact and career application workflows
-- [x] Dark and light themes
-
-### Potential improvements
-
-- [ ] Additional AI provider support
-- [ ] Custom domains for deployed projects
-- [ ] Deployed-site status checks and uptime monitoring
-- [ ] Distributed Redis-backed application rate limiting
-- [ ] Team collaboration and shared workspaces
-- [ ] Import/export of generated project files
-- [ ] Screenshot-based visual previews in README and onboarding
-- [ ] Automated preview deployments for pull requests
-
-## Contributing
-
-1. Fork the repository.
-2. Create a descriptive feature branch.
-3. Implement the change without exposing secrets or credentials.
-4. Run `npm run lint`, `npm run build`, and relevant tests.
-5. Submit a pull request with implementation and testing details.
+---
 
 ## License
 
-No license file is currently present in the repository. A license has not been assumed. Add an appropriate `LICENSE` file before distributing the project publicly as open source.
+No `LICENSE` file is currently present in this repository. All rights remain with the author unless an explicit open-source license is added.
 
-## Contact and Support
+---
 
-Use the application's **Contact** page for project feedback and support, or open a repository issue if the project is hosted on GitHub.
+## Author
+
+- **Name:** Abash Ansari
+- **GitHub:** [https://github.com/Abashansari](https://github.com/Abashansari)
