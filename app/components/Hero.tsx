@@ -20,7 +20,7 @@ export default function Hero() {
 
         {/* Trust Badge */}
         <p className="text-sm text-primary font-medium mb-6">
-          Trusted by millions of users
+          Trusted by billions of users
         </p>
 
         {/* Heading */}
