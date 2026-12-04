@@ -61,9 +61,9 @@ COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
-# Ensure writable npm/wrangler cache dir for non-root user
-RUN mkdir -p /home/nextjs/.npm /home/nextjs/.config && \
-    chown -R nextjs:nodejs /home/nextjs
+# Ensure writable npm/wrangler cache and temp dirs for non-root user
+RUN mkdir -p /home/nextjs/.npm /home/nextjs/.config /app/.wrangler/tmp && \
+    chown -R nextjs:nodejs /home/nextjs /app/.wrangler
 
 USER nextjs
 
