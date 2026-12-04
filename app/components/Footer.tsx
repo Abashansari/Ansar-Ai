@@ -3,14 +3,32 @@ import { BrandLogo } from "./BrandLogo";
 
 // Social icon SVGs (lucide-react no longer exports brand icons)
 const TwitterIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
     <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
   </svg>
 );
 
 const LinkedinIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
     <rect width="4" height="12" x="2" y="9" />
     <circle cx="4" cy="4" r="2" />
@@ -18,7 +36,16 @@ const LinkedinIcon = () => (
 );
 
 const InstagramIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
     <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
@@ -46,17 +73,26 @@ export default function Footer() {
     <footer className="w-full bg-background text-muted pt-14 pb-8">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-12">
+          {/* Brand & Credit Column */}
           <div className="col-span-2 sm:col-span-1">
-            <BrandLogo
-              className="mb-4"
-              iconSize={18}
-              textClassName="text-base"
-            />
-            <p className="text-xs leading-relaxed max-w-[200px]">
+            <BrandLogo className="mb-4" iconSize={18} textClassName="text-base" />
+            <p className="text-xs leading-relaxed max-w-[200px] mb-4">
               The easiest way to build and host websites with natural language AI. Create, refine, and deploy in minutes.
+            </p>
+            <p className="text-xs text-muted">
+              Developed by{" "}
+              <Link
+                href="https://www.linkedin.com/in/abash-ansari-0bb191326/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground/80 hover:text-secondary transition-colors underline-offset-4 hover:underline"
+              >
+                Abash Ansari
+              </Link>
             </p>
           </div>
 
+          {/* Product Links */}
           <div>
             <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-4">
               Product
@@ -75,6 +111,7 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Company Links */}
           <div>
             <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-4">
               Company
@@ -93,6 +130,7 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Legal Links */}
           <div>
             <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-4">
               Legal
@@ -112,13 +150,16 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Bottom Bar */}
         <div className="border-t border-subtle pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted">
-            © 2026 Ansar AI . All rights reserved.
+            © 2026 Ansar AI. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             <a
               href="https://x.com/Abash_Ansari21?t=g8ZINRYA9Bd8RJcVg7jS-A&s=09"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-muted hover:text-secondary transition-colors"
               aria-label="Twitter"
             >
@@ -126,6 +167,8 @@ export default function Footer() {
             </a>
             <a
               href="https://www.linkedin.com/in/abash-ansari-0bb191326/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-muted hover:text-secondary transition-colors"
               aria-label="LinkedIn"
             >
@@ -133,6 +176,8 @@ export default function Footer() {
             </a>
             <a
               href="https://www.instagram.com/abash_21ansari"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-muted hover:text-secondary transition-colors"
               aria-label="Instagram"
             >
